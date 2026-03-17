@@ -1,0 +1,36 @@
+import { exportAsMarkdown, exportAsHtml, exportAsPlainText } from '../../services/exportService.ts';
+
+interface Props {
+  procedureText: string;
+  profileName: string;
+}
+
+export default function ExportControls({ procedureText, profileName }: Props) {
+  if (!procedureText) return null;
+
+  const safeName = profileName.replace(/[^a-zA-Z0-9_-]/g, '_').toLowerCase();
+
+  return (
+    <div className="flex items-center gap-2">
+      <span className="text-xs text-gray-500 mr-1">Export:</span>
+      <button
+        onClick={() => exportAsMarkdown(procedureText, `${safeName}.md`)}
+        className="px-3 py-1.5 text-xs font-medium bg-gray-100 text-gray-700 rounded hover:bg-gray-200 transition-colors"
+      >
+        Markdown
+      </button>
+      <button
+        onClick={() => exportAsHtml(procedureText, `${safeName}.html`)}
+        className="px-3 py-1.5 text-xs font-medium bg-gray-100 text-gray-700 rounded hover:bg-gray-200 transition-colors"
+      >
+        HTML
+      </button>
+      <button
+        onClick={() => exportAsPlainText(procedureText, `${safeName}.txt`)}
+        className="px-3 py-1.5 text-xs font-medium bg-gray-100 text-gray-700 rounded hover:bg-gray-200 transition-colors"
+      >
+        Plain Text
+      </button>
+    </div>
+  );
+}
