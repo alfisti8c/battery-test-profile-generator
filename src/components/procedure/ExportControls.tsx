@@ -1,4 +1,4 @@
-import { exportAsMarkdown, exportAsHtml, exportAsPlainText } from '../../services/exportService.ts';
+import { exportAsMarkdown, exportAsHtml, exportAsPlainText, exportAsWord, exportAsYaml } from '../../services/exportService.ts';
 
 interface Props {
   procedureText: string;
@@ -30,6 +30,18 @@ export default function ExportControls({ procedureText, profileName }: Props) {
         className="px-3 py-1.5 text-xs font-medium bg-gray-100 text-gray-700 rounded hover:bg-gray-200 transition-colors"
       >
         Plain Text
+      </button>
+      <button
+        onClick={() => exportAsYaml(procedureText, `${safeName}.yaml`)}
+        className="px-3 py-1.5 text-xs font-medium bg-gray-100 text-gray-700 rounded hover:bg-gray-200 transition-colors"
+      >
+        YAML
+      </button>
+      <button
+        onClick={() => exportAsWord(procedureText, `${safeName}.docx`)}
+        className="px-3 py-1.5 text-xs font-medium bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
+      >
+        Word (.docx)
       </button>
     </div>
   );

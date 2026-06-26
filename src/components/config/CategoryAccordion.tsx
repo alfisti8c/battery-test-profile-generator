@@ -98,7 +98,7 @@ export default function CategoryAccordion({ onSelectCategory, selectedCategoryId
         const isSelected = selectedCategoryId === cat.id;
         const isDragOver = dragOverId === cat.id;
         const rawTab = activeTabs[cat.id] ?? 'electrical';
-        const activeTab = rawTab === 'soc' ? 'electrical' : rawTab;
+        const activeTab: Tab = String(rawTab) === 'soc' ? 'electrical' : (rawTab as Tab);
         const colorClass = STEP_COLORS[idx % STEP_COLORS.length];
 
         return (

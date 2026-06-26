@@ -1,4 +1,4 @@
-import type { TestProfile, TestCategoryConfig, InputWindowConfig, CcCvConfig, CcDchConfig } from '../../types/testProfile.ts';
+import type { TestProfile, TestCategoryConfig, InputWindowConfig, CcCvConfig } from '../../types/testProfile.ts';
 import { PLOT_COLORS } from '../../data/domainConstants.ts';
 
 type PlotlyData = Record<string, unknown>;
