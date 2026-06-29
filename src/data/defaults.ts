@@ -167,6 +167,14 @@ function createCategory(name: TestCategoryName, index: number): TestCategoryConf
   };
 }
 
+function createDefaultDut(): import('../types/testProfile.ts').DutSpec {
+  return {
+    capacityAh: 150,   // matches default ccCurrentSetpoint=150 A → 1C at 150 Ah
+    vMax: 4.2,
+    vMin: 2.8,
+  };
+}
+
 export function createDefaultProfile(): TestProfile {
   const categories = CATEGORY_ORDER.map((name, i) => createCategory(name, i));
   return {
@@ -180,6 +188,7 @@ export function createDefaultProfile(): TestProfile {
     electricalMode: 'current',
     socMode: 'soc',
     repeatCycleCount: 1,
+    dut: createDefaultDut(),
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
     version: 1,

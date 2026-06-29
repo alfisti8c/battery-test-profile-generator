@@ -1,5 +1,7 @@
 import { marked } from 'marked';
 import { buildProcedureDocxBlob } from './wordExport.ts';
+import { profileToEsdYaml } from './esdYamlExport.ts';
+import type { TestProfile } from '../types/testProfile.ts';
 
 function downloadBlob(content: string, filename: string, mimeType: string): void {
   const blob = new Blob([content], { type: mimeType });
@@ -28,15 +30,14 @@ export function exportAsPlainText(text: string, filename?: string): void {
   downloadBlob(plain, filename ?? 'test-procedure.txt', 'text/plain;charset=utf-8');
 }
 
-export function exportAsYaml(text: string, filename?: string): void {
-  const indentedProcedure = text
-    .replace(/\r\n/g, '\n')
-    .split('\n')
-    .map((line) => `  ${line}`)
-    .join('\n');
-
-  const yamlContent = `procedure_markdown: |\n${indentedProcedure}\n`;
-  downloadBlob(yamlContent, filename ?? 'test-procedure.yaml', 'application/yaml;charset=utf-8');
+export function exportAsYaml(profile: TestProfile, filename?: string): void {
+  const yamlContent = profileToEsdYaml(profile);
+  const safeName = profile.name.replace(/[^\w\s-]/g, '').replace(/\s+/g, '_').trim() || 'test_profile';
+  downloadBlob(
+    yamlContent,
+    filename ?? `${safeName}.yaml`,
+    'application/yaml;charset=utf-8',
+  );
 }
 
 export async function exportAsHtml(markdownText: string, filename?: string): Promise<void> {

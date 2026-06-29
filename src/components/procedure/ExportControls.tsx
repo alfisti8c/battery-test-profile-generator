@@ -1,4 +1,5 @@
 import { exportAsMarkdown, exportAsHtml, exportAsPlainText, exportAsWord, exportAsYaml } from '../../services/exportService.ts';
+import { useTestProfile } from '../../context/TestProfileContext.tsx';
 
 interface Props {
   procedureText: string;
@@ -6,6 +7,7 @@ interface Props {
 }
 
 export default function ExportControls({ procedureText, profileName }: Props) {
+  const { profile } = useTestProfile();
   if (!procedureText) return null;
 
   const safeName = profileName.replace(/[^a-zA-Z0-9_-]/g, '_').toLowerCase();
@@ -32,10 +34,10 @@ export default function ExportControls({ procedureText, profileName }: Props) {
         Plain Text
       </button>
       <button
-        onClick={() => exportAsYaml(procedureText, `${safeName}.yaml`)}
+        onClick={() => exportAsYaml(profile, `${safeName}.yaml`)}
         className="px-3 py-1.5 text-xs font-medium bg-gray-100 text-gray-700 rounded hover:bg-gray-200 transition-colors"
       >
-        YAML
+        YAML (ESD)
       </button>
       <button
         onClick={() => exportAsWord(procedureText, `${safeName}.docx`)}

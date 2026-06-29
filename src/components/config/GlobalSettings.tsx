@@ -52,6 +52,36 @@ export default function GlobalSettings() {
           placeholder="Optional description of this test profile..."
         />
       </div>
+
+      <fieldset className="border-t pt-4 mt-4">
+        <legend className="text-sm font-semibold text-gray-700 mb-2">
+          DUT — Device Under Test (for ESD YAML export)
+        </legend>
+        <div className="grid grid-cols-3 gap-3">
+          <label className="text-sm">
+            <span className="block text-gray-600 mb-1">Capacity (Ah)</span>
+            <input type="number" min={0.1} step={0.1} value={profile.dut.capacityAh}
+              onChange={(e) => dispatch({ type: 'SET_DUT', payload: { capacityAh: Number(e.target.value) } })}
+              className="w-full border rounded px-2 py-1" />
+          </label>
+          <label className="text-sm">
+            <span className="block text-gray-600 mb-1">V_max (V)</span>
+            <input type="number" min={0} step={0.01} value={profile.dut.vMax}
+              onChange={(e) => dispatch({ type: 'SET_DUT', payload: { vMax: Number(e.target.value) } })}
+              className="w-full border rounded px-2 py-1" />
+          </label>
+          <label className="text-sm">
+            <span className="block text-gray-600 mb-1">V_min (V)</span>
+            <input type="number" min={0} step={0.01} value={profile.dut.vMin}
+              onChange={(e) => dispatch({ type: 'SET_DUT', payload: { vMin: Number(e.target.value) } })}
+              className="w-full border rounded px-2 py-1" />
+          </label>
+        </div>
+        <p className="text-xs text-gray-500 mt-2">
+          Used to convert your electrical setpoints into C-rate and to populate
+          voltage clamps in the Keysight ESD script. Adjust per DUT.
+        </p>
+      </fieldset>
     </div>
   );
 }

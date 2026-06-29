@@ -24,6 +24,7 @@ type Action =
   | { type: 'SET_ELECTRICAL_MODE'; payload: ElectricalMode }
   | { type: 'SET_SOC_MODE'; payload: SocMode }
   | { type: 'SET_REPEAT_COUNT'; payload: number }
+  | { type: 'SET_DUT'; payload: Partial<import('../types/testProfile.ts').DutSpec> }
   | { type: 'REORDER_CATEGORIES'; payload: string[] }
   | { type: 'DUPLICATE_CATEGORY'; categoryId: string }
   | { type: 'DELETE_CATEGORY'; categoryId: string }
@@ -46,7 +47,10 @@ function mapCategory(
 function profileReducer(state: TestProfile, action: Action): TestProfile {
   switch (action.type) {
     case 'SET_PROFILE':
-      return action.payload;
+      return {
+        ...action.payload,
+        dut: action.payload.dut ?? { capacityAh: 150, vMax: 4.2, vMin: 2.8 },
+      };
 
     case 'SET_NAME':
       return { ...state, name: action.payload, updatedAt: new Date().toISOString() };
@@ -129,6 +133,13 @@ function profileReducer(state: TestProfile, action: Action): TestProfile {
 
     case 'SET_REPEAT_COUNT':
       return { ...state, repeatCycleCount: Math.max(1, action.payload), updatedAt: new Date().toISOString() };
+
+    case 'SET_DUT':
+      return {
+        ...state,
+        dut: { ...state.dut, ...action.payload },
+        updatedAt: new Date().toISOString(),
+      };
 
     case 'REORDER_CATEGORIES': {
       const idOrder = action.payload;

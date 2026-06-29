@@ -95,6 +95,15 @@ export interface TestCategoryConfig {
   enabled: boolean;
 }
 
+/** Device under test — battery capacity & voltage window.
+ *  Used by the ESD YAML exporter to convert absolute Amps into
+ *  C-rates and to populate Umax/Umin clamps in the Keysight script. */
+export interface DutSpec {
+  capacityAh: number;
+  vMax: number;
+  vMin: number;
+}
+
 export interface TestProfile {
   id: string;
   name: string;
@@ -103,6 +112,7 @@ export interface TestProfile {
   electricalMode: ElectricalMode;
   socMode: SocMode;
   repeatCycleCount: number;
+  dut: DutSpec;
   createdAt: string;
   updatedAt: string;
   version: number;
